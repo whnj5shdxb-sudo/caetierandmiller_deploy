@@ -1,0 +1,40 @@
+/* 顶级导航样式 - 已移除标记 */
+
+/* 强制覆盖 Ant Design Menu 选中样式 - 强描边版本 */
+.ant-menu-light .ant-menu-item-selected {
+  background-color: #e6f7ff !important; /* 浅蓝色背景 */
+  color: #1890ff !important; /* 蓝色文字 */
+  font-weight: 600 !important;
+  border-right: none !important; /* 移除默认右侧条 */
+}
+
+/* 左侧 4px 实色指示条 */
+.ant-layout-sider-light .ant-menu-item-selected::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-right: 4px solid #1890ff; /* 实线描边 */
+  transform: scaleY(1);
+  opacity: 1;
+  transition: transform 0.15s cubic-bezier(0.215, 0.61, 0.355, 1), opacity 0.15s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+/* 悬停样式增强 */
+.ant-menu-light .ant-menu-item:hover:not(.ant-menu-item-selected) {
+  color: #1890ff;
+  background-color: rgba(0, 0, 0, 0.02); /* 极浅灰 */
+}
+
+/* 确保子菜单选中时也有背景色 */
+.ant-menu-submenu-selected > .ant-menu-submenu-title {
+  color: #1890ff !important;
+}
+
+/* 侧边栏布局优化 */
+.ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
